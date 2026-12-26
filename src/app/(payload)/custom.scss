@@ -1,0 +1,203 @@
+/* Marca Silvestra en el panel */
+:root {
+  --silv-cir: #392633;
+  --silv-mal: #604052;
+  --silv-mar: #f3e9d8;
+  --silv-mar2: #eadcc6;
+  --silv-man: #f4e5a8;
+  --silv-ter: #c96d50;
+  --silv-lav: #b99aae;
+}
+
+html[data-theme='light'] {
+  --theme-bg: #fbf6ee;
+  --theme-input-bg: #fffdf9;
+  --theme-elevation-0: #fbf6ee;
+  --theme-elevation-50: #f3e9d8;
+  --theme-elevation-100: #eadcc6;
+  --theme-elevation-150: #ddcbb3;
+  --theme-elevation-800: #392633;
+  --theme-elevation-900: #2a1b25;
+  --theme-elevation-1000: #1e131a;
+  --theme-text: #392633;
+}
+
+.nav {
+  background: var(--silv-cir) !important;
+  color: var(--silv-mar);
+}
+.nav a,
+.nav .nav-group__toggle,
+.nav button {
+  color: var(--silv-mar) !important;
+}
+.nav a:hover,
+.nav a.active {
+  color: var(--silv-man) !important;
+}
+
+.btn--style-primary {
+  background: var(--silv-cir) !important;
+  color: var(--silv-man) !important;
+}
+.btn--style-primary:hover {
+  background: var(--silv-mal) !important;
+}
+
+.silv-logo {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  color: var(--silv-cir);
+  svg {
+    width: 200px;
+    height: auto;
+    display: block;
+  }
+}
+.silv-logo-sub {
+  font-size: 14px;
+  color: #6e5664;
+}
+.silv-icono {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--silv-cir);
+  color: var(--silv-man);
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.silv-resumen {
+  margin-bottom: 40px;
+  h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 30px;
+    margin: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+}
+.silv-resumen-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+.silv-pagos {
+  margin: 6px 0 0;
+  color: #6e5664;
+}
+.silv-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.silv-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  background: var(--silv-cir);
+  color: var(--silv-man) !important;
+  border: 1px solid var(--silv-cir);
+  font-weight: 500;
+  &.ol {
+    background: transparent;
+    color: var(--silv-cir) !important;
+  }
+  &:hover {
+    background: var(--silv-mal);
+    color: var(--silv-man) !important;
+  }
+}
+.silv-aviso {
+  background: var(--silv-man);
+  border-left: 4px solid var(--silv-ter);
+  padding: 12px 16px;
+  margin: 0 0 20px;
+  a {
+    color: var(--silv-cir);
+    font-weight: 600;
+  }
+}
+.silv-tiles {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  li a {
+    display: grid;
+    gap: 2px;
+    padding: 16px 18px;
+    background: #fffdf9;
+    border: 1px solid #ddcbb3;
+    color: var(--silv-cir);
+    height: 100%;
+  }
+  li a:hover {
+    border-color: var(--silv-cir);
+  }
+  li.alerta a {
+    background: var(--silv-man);
+    border-color: var(--silv-ter);
+  }
+  .num {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    line-height: 1.1;
+  }
+  .lbl {
+    font-size: 14px;
+  }
+  .ext {
+    font-size: 12px;
+    color: #6e5664;
+  }
+}
+.silv-pedidos {
+  h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fffdf9;
+    border: 1px solid #ddcbb3;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid #eadcc6;
+    font-size: 14px;
+  }
+  th {
+    font-weight: 600;
+    color: #6e5664;
+  }
+  a {
+    color: var(--silv-cir);
+    text-decoration: underline !important;
+  }
+  .prueba {
+    margin-left: 8px;
+    font-size: 11px;
+    padding: 1px 6px;
+    background: var(--silv-lav);
+    color: var(--silv-cir);
+  }
+  .vacio {
+    color: #6e5664;
+  }
+}
