@@ -84,7 +84,7 @@ export default buildConfig({
     importExportPlugin({ collections: [{ slug: 'suscriptores' }, { slug: 'pedidos' }] }),
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true },
+      collections: { media: true, exports: true, imports: true },
       // Las fotos van directo del navegador a Vercel Blob: evita el límite de 4.5 MB por petición de Vercel.
       clientUploads: true,
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
