@@ -40,7 +40,12 @@ const ParFotos: Block = {
   ],
 }
 
-const dbUrl = process.env.DATABASE_URL || 'file:./silvestra.db'
+const dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL || 'file:./silvestra.db'
+if (process.env.VERCEL && !dbUrl.startsWith('postgres')) {
+  throw new Error(
+    'Falta la base de datos: en Vercel conecta una base Neon (Storage) para que exista DATABASE_URL. La base local SQLite no funciona en Vercel.',
+  )
+}
 const db = dbUrl.startsWith('postgres')
   ? postgresAdapter({ pool: { connectionString: dbUrl }, migrationDir: path.resolve(dirname, 'migrations') })
   : sqliteAdapter({ client: { url: dbUrl }, migrationDir: path.resolve(dirname, 'migrations-sqlite') })
