@@ -56,6 +56,11 @@ const ALT: Record<string, string> = {
 }
 
 async function main() {
+  // En Vercel solo corre si se activa a propósito con SEED_CONTENIDO=si (una vez).
+  if (process.env.VERCEL && process.env.SEED_CONTENIDO !== 'si') {
+    console.log('Carga de contenido omitida (SEED_CONTENIDO no es si).')
+    process.exit(0)
+  }
   const payload = await getPayload({ config })
   if ((await payload.count({ collection: 'piezas' })).totalDocs > 0) {
     payload.logger.info('Ya hay piezas en la base de datos: no se carga nada para no duplicar.')
