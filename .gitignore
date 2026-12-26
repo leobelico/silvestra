@@ -52,3 +52,5 @@ node_modules/
 # base de datos local
 /silvestra.db*
 /AGENTS.md
+.vercel
+.env*
